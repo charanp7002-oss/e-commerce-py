@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopper Behavior Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<header class="top">
+  <h1>What Turkish online shoppers buy, and how they feel about it</h1>
+  <p id="subtitle">Loading orders...</p>
+</header>
+
+<form class="filters" id="filters" aria-label="Filters">
+  <label>Category <select name="category"></select></label>
+  <label>City <select name="city"></select></label>
+  <label>Device <select name="device"></select></label>
+  <label>Gender <select name="gender"></select></label>
+  <label>From <input type="date" name="start"></label>
+  <label>To <input type="date" name="end"></label>
+  <button type="reset" id="reset">Clear filters</button>
+</form>
+
+<main>
+  <p id="empty" class="empty" hidden>No orders match these filters. Clear a filter to see results.</p>
+
+  <div id="content">
+    <section class="kpis" aria-label="Key numbers">
+      <div><span id="k-revenue"></span><small>Total revenue</small></div>
+      <div><span id="k-orders"></span><small>Orders</small></div>
+      <div><span id="k-aov"></span><small>Average order value</small></div>
+      <div><span id="k-rating"></span><small>Average rating out of 5</small></div>
+      <div><span id="k-returning"></span><small>Orders from returning customers</small></div>
+      <div><span id="k-discount"></span><small>Share of value given as discount</small></div>
+    </section>
+
+    <section class="grid">
+      <article class="panel span8">
+        <h2>Revenue by month</h2>
+        <div class="chart tall"><canvas id="c-monthly"></canvas></div>
+      </article>
+      <article class="panel span4 findings">
+        <h2>What the data says</h2>
+        <ul id="insights"></ul>
+      </article>
+
+      <article class="panel span6">
+        <h2>Revenue by product category</h2>
+        <div class="chart"><canvas id="c-category"></canvas></div>
+      </article>
+      <article class="panel span6">
+        <h2>Revenue by city</h2>
+        <div class="chart"><canvas id="c-city"></canvas></div>
+      </article>
+
+      <article class="panel span4">
+        <h2>How people pay</h2>
+        <div class="chart"><canvas id="c-payment"></canvas></div>
+      </article>
+      <article class="panel span4">
+        <h2>Orders by device</h2>
+        <div class="chart"><canvas id="c-device"></canvas></div>
+      </article>
+      <article class="panel span4">
+        <h2>Average order value by age</h2>
+        <div class="chart"><canvas id="c-age"></canvas></div>
+      </article>
+
+      <article class="panel span6">
+        <h2>Customer ratings</h2>
+        <div class="chart"><canvas id="c-rating"></canvas></div>
+      </article>
+      <article class="panel span6">
+        <h2>Average rating by delivery days</h2>
+        <div class="chart"><canvas id="c-delivery"></canvas></div>
+      </article>
+    </section>
+
+    <section class="panel table-wrap">
+      <div class="table-head">
+        <h2>Order explorer</h2>
+        <input type="search" id="q" placeholder="Search order or customer ID" aria-label="Search orders">
+        <a class="btn" id="download" href="/download">Download filtered CSV</a>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead><tr id="thead"></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <div class="pager">
+        <button id="prev">Previous</button>
+        <span id="pageinfo"></span>
+        <button id="next">Next</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>Amounts are shown in the dataset's own currency units. Built with Flask, pandas and Chart.js.</footer>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
